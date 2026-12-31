@@ -1,43 +1,22 @@
-# GANGSTER: NEW YORK — Open-World Sandbox
+# Worldline: Beyond Borders
 
-Offline-first 3D Android action sandbox built with Godot 4.5.1+ and the GL Compatibility renderer. All prototype geometry is generated with built-in Godot meshes; no proprietary assets are required.
+Procedural 3D mobile open-world sandbox foundation for Godot 4.5.1.
 
-## Version 0.3.0 — Open-world systems branch
+## Automated Android build
+Pushes to `main`, pull requests targeting `main`, and manual dispatch run `.github/workflows/build-android.yml`. The runner installs Blender, generates GLB assets, imports the Godot project headlessly, and exports a debug APK. Download the APK from the successful workflow's Artifacts section.
 
-### Existing playable foundation
-- Third-person character and hitscan combat
-- Procedural street, warehouse, safehouse and city blocks
-- Guard chase/melee AI and Mission 01: The Stolen Package
-- Android touch HUD and smartphone panel
-- Basic drivable car interaction
+## Included
+- Blender procedural GLB factory: humanoid rig hierarchies, modular cars, police cruiser, weapons and interior props.
+- Game state, JSON save/load and synthesized radio autoloads.
+- Five-district procedural island generator and reusable four-type interior factory.
+- Mobile asphalt, ocean, facade and vehicle paint shaders.
+- Runtime resolution, shadow and FPS settings UI.
+- Android arm64 export configuration.
 
-### Added in this branch
-- Ambient traffic cars that circulate through the starter district
-- Wanted heat that decays over time and displays a five-star level
-- Police dispatch units that pursue and can damage the player
-- Lightweight minimap overlay tracking the player
-- Desktop mouse camera orbit/zoom and Shift sprint
-- OpenWorldDirector autoload separates simulation systems from mission scene code
+## Run the asset factory
+```sh
+blender --background --factory-startup --python tools/generate_models.py
+```
 
-## Controls
-Desktop: WASD/arrows move, Shift sprint, right mouse button capture + mouse orbit, wheel zoom, E/Space interact, on-screen FIRE/ACTION buttons.
-Android: on-screen movement and action controls.
-
-## Run
-Open project.godot in Godot 4.5.1 or newer and run scenes/main.tscn.
-Android export uses export_presets.cfg; install matching Godot export templates and Android SDK first.
-
-## Performance notes
-This is a graybox vertical slice, not a finished commercial open world. Traffic and police counts are deliberately capped. The current city remains a fixed generated district; chunk streaming, navmesh traffic routing, full vehicle physics, save/load, audio and interiors are future milestones. Validate on target Android hardware before setting a performance guarantee.
-
-## Architecture
-- scripts/main.gd: mission scene, city generation and starter vehicle
-- scripts/player.gd: player movement, camera and combat
-- scripts/enemy.gd: hostile guard AI
-- scripts/open_world_director.gd: traffic, wanted level, police dispatch and minimap
-- scripts/traffic_car.gd: ambient traffic actor
-- scripts/police_unit.gd: pursuit actor
-- scripts/minimap.gd: player tracking map overlay
-
-## License
-See LICENSE. Original procedural prototype code; do not add third-party copyrighted game assets.
+## Current engineering scope
+This is a procedural project foundation, not a finished commercial GTA-scale game. The Blender humanoids contain named armature bones and separate mesh parts, but do not yet have production-weighted animation clips. Interior factories create room geometry and emit interaction requests; complete store transactions, garage repair flow, and safehouse wardrobe UI still need game-specific handlers. Aircraft flight, advanced police escalation, traffic/pedestrian navigation, full mobile contextual HUD, missions, and validated device performance are not yet complete. A successful CI build verifies import/export, not gameplay quality or a guaranteed 60 FPS.
